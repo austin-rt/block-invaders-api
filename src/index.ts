@@ -8,6 +8,7 @@ export interface Env {
 }
 
 const GAME_ORIGIN = 'https://austin-rt.github.io';
+const GAME_URL = `${GAME_ORIGIN}/blockinvaders/`;
 const LOCAL_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 const MAX_BODY_BYTES = 1024;
 
@@ -66,6 +67,12 @@ export default {
     }
 
     const { pathname } = new URL(request.url);
+    if (pathname === '/' && (request.method === 'GET' || request.method === 'HEAD')) {
+      return json({ service: 'block-invaders-api', status: 'ok', scores: '/scores', game: GAME_URL }, 200, origin);
+    }
+    if (pathname === '/favicon.ico') {
+      return new Response(null, { status: 204 });
+    }
     if (pathname !== '/scores') {
       return json({ error: 'Not found' }, 404, origin);
     }

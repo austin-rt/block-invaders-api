@@ -229,8 +229,24 @@ describe('CORS and routing', () => {
     expect(bad.status).toBe(403);
   });
 
+  it('answers the root URL with a status page so opening the API in a browser shows it is up', async () => {
+    const res = await call('/');
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({
+      service: 'block-invaders-api',
+      status: 'ok',
+      scores: '/scores',
+      game: 'https://austin-rt.github.io/blockinvaders/',
+    });
+    expect((await call('/', { method: 'HEAD' })).status).toBe(200);
+  });
+
+  it('answers the favicon request a browser makes with no content', async () => {
+    expect((await call('/favicon.ico')).status).toBe(204);
+  });
+
   it('answers 404 for other paths and 405 for other methods', async () => {
-    expect((await call('/')).status).toBe(404);
+    expect((await call('/nope')).status).toBe(404);
     expect((await call('/scores', { method: 'DELETE' })).status).toBe(405);
     expect((await call('/scores', { method: 'PUT' })).status).toBe(405);
   });
