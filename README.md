@@ -9,6 +9,7 @@ Live at `https://block-invaders-api.claude-reviews-timer.workers.dev`.
 
 | Method | Path       | Does                                                                                       |
 | ------ | ---------- | ------------------------------------------------------------------------------------------ |
+| GET    | `/`        | `{ "service": "block-invaders-api", "status": "ok", ... }`, so the bare URL shows the API is up |
 | GET    | `/scores`  | `{ "scores": [{ "initials": "ABC", "score": 1230 }, ...] }`, highest first, at most 20      |
 | POST   | `/scores`  | Body `{ "initials": "ABC", "score": 1230, "level": 5 }`. Answers `{ scores, rank }`          |
 | OPTIONS | `/scores` | CORS preflight                                                                             |
